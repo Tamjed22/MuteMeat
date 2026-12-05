@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -68,7 +70,7 @@ fun tr(language: String, key: String): String {
         "theme" to "Theme", "dark" to "Dark theme", "light" to "Light theme", "system" to "System default",
         "permissions" to "Do Not Disturb access", "permissionDetail" to "Required to change Silent mode automatically",
         "exactAlarm" to "Exact alarm access", "exactDetail" to "Allow schedules to run at the selected time",
-        "about" to "About MuteMate", "version" to "Version 1.0.0", "alarmTitle" to "Daily alarm",
+        "about" to "About MuteMate", "version" to "Version 1.1.0", "aboutApp" to "About the app", "aboutCreator" to "About the creator", "creatorText" to "Created by Tamjid. MuteMate is designed to help you manage your phone’s sound mode automatically with schedules, so you can focus, rest, and avoid interruptions.", "appText" to "MuteMate is a smart Android app that automatically switches your phone between Silent, Vibrate, and Normal (Ring) according to the schedules you create. You control the schedule, days, and sound mode.", "permissionIntro" to "Allow the permissions below so MuteMate can run schedules reliably.", "done" to "Done", "alarmTitle" to "Daily alarm",
         "alarmDetail" to "Choose a time and turn on the alarm", "alarmOn" to "Alarm enabled", "changeTime" to "Change time",
         "stopAlarm" to "Stop alarm", "permissionNeeded" to "Permission required",
         "permissionMessage" to "Allow Do Not Disturb access in Android settings, then enable your schedule again.",
@@ -84,7 +86,7 @@ fun tr(language: String, key: String): String {
         "theme" to "থিম", "dark" to "ডার্ক থিম", "light" to "লাইট থিম", "system" to "সিস্টেম ডিফল্ট",
         "permissions" to "Do Not Disturb অনুমতি", "permissionDetail" to "স্বয়ংক্রিয় সাইলেন্ট মোডের জন্য প্রয়োজন",
         "exactAlarm" to "Exact Alarm অনুমতি", "exactDetail" to "নির্ধারিত সময়ে চালানোর অনুমতি দিন",
-        "about" to "MuteMate সম্পর্কে", "version" to "ভার্সন ১.০.০", "alarmTitle" to "প্রতিদিনের অ্যালার্ম",
+        "about" to "MuteMate সম্পর্কে", "version" to "ভার্সন ১.১.০", "aboutApp" to "অ্যাপ সম্পর্কে", "aboutCreator" to "নির্মাতা সম্পর্কে", "creatorText" to "নির্মাতা: Tamjid। MuteMate এমনভাবে তৈরি, যাতে সময়সূচি অনুযায়ী ফোনের সাউন্ড মোড স্বয়ংক্রিয়ভাবে নিয়ন্ত্রণ করে কাজে মনোযোগ ও বিশ্রামে সহায়তা করে।", "appText" to "MuteMate একটি স্মার্ট Android অ্যাপ। আপনার তৈরি সময়সূচি অনুযায়ী এটি ফোনকে Silent, Vibrate ও Normal (Ring) মোডে পরিবর্তন করে। সময়, দিন ও মোড আপনি নিজেই নির্ধারণ করবেন।", "permissionIntro" to "সময়সূচি নির্ভরযোগ্যভাবে চালাতে নিচের অনুমতিগুলো দিন।", "done" to "সম্পন্ন", "alarmTitle" to "প্রতিদিনের অ্যালার্ম",
         "alarmDetail" to "সময় নির্বাচন করে অ্যালার্ম চালু করুন", "alarmOn" to "অ্যালার্ম চালু", "changeTime" to "সময় পরিবর্তন",
         "stopAlarm" to "অ্যালার্ম বন্ধ", "permissionNeeded" to "অনুমতি প্রয়োজন",
         "permissionMessage" to "Android Settings থেকে Do Not Disturb অনুমতি দিন, তারপর সময়সূচি আবার চালু করুন।",
@@ -100,7 +102,7 @@ fun tr(language: String, key: String): String {
         "theme" to "المظهر", "dark" to "الوضع الداكن", "light" to "الوضع الفاتح", "system" to "إعداد النظام",
         "permissions" to "إذن عدم الإزعاج", "permissionDetail" to "مطلوب لتفعيل الوضع الصامت تلقائياً",
         "exactAlarm" to "إذن المنبه الدقيق", "exactDetail" to "السماح بتشغيل الجداول في الوقت المحدد",
-        "about" to "حول MuteMate", "version" to "الإصدار 1.0.0", "alarmTitle" to "منبه يومي",
+        "about" to "حول MuteMate", "version" to "الإصدار 1.1.0", "aboutApp" to "حول التطبيق", "aboutCreator" to "حول المطور", "creatorText" to "تم إنشاء التطبيق بواسطة Tamjid. يساعدك MuteMate على إدارة وضع صوت الهاتف تلقائياً وفق الجداول التي تحددها.", "appText" to "MuteMate تطبيق Android ذكي يبدّل الهاتف تلقائياً بين الصامت والاهتزاز والرنين وفق الجداول والأيام التي تختارها.", "permissionIntro" to "اسمح بالأذونات التالية لكي تعمل الجداول بشكل موثوق.", "done" to "تم", "alarmTitle" to "منبه يومي",
         "alarmDetail" to "اختر الوقت وقم بتفعيل المنبه", "alarmOn" to "تفعيل المنبه", "changeTime" to "تغيير الوقت",
         "stopAlarm" to "إيقاف المنبه", "permissionNeeded" to "الإذن مطلوب",
         "permissionMessage" to "اسمح بإذن عدم الإزعاج من إعدادات Android ثم فعّل الجدول مرة أخرى.",
@@ -123,7 +125,7 @@ fun MuteMateApp() {
     var editing by remember { mutableStateOf<SilentSchedule?>(null) }
     var showLanguage by remember { mutableStateOf(false) }
     var showTheme by remember { mutableStateOf(false) }
-    var permissionDialog by remember { mutableStateOf(false) }
+    var permissionDialog by remember { mutableStateOf(false) }\n    var showAbout by remember { mutableStateOf(false) }\n    var showFirstRunPermissions by remember { mutableStateOf(!prefs.getBoolean("permissions_intro_seen", false)) }
     var deleteTarget by remember { mutableStateOf<SilentSchedule?>(null) }
     val dark = when (theme) { "Dark" -> true; "Light" -> false; else -> androidx.compose.foundation.isSystemInDarkTheme() }
     val bg = if (dark) Color(0xFF101827) else Color(0xFFF3F5FA)
@@ -177,7 +179,8 @@ fun MuteMateApp() {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) context.startActivity(Intent(AndroidSettings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}")))
                         }, onNotifications = {
                             if (Build.VERSION.SDK_INT >= 33) context.requestNotificationPermissionCompat()
-                        })
+                            else context.startActivity(Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(AndroidSettings.EXTRA_APP_PACKAGE, context.packageName))
+                        }, onAbout = { showAbout = true })
                 }
             }
         }
@@ -187,6 +190,29 @@ fun MuteMateApp() {
         })
         if (showLanguage) ChoiceDialog(tr(language, "language"), listOf("English", "বাংলা", "العربية"), language, { language = it; prefs.edit().putString("language", it).apply(); showLanguage = false }, { showLanguage = false })
         if (showTheme) ChoiceDialog(tr(language, "theme"), listOf("System", "Light", "Dark"), theme, { theme = it; prefs.edit().putString("theme", it).apply(); showTheme = false }, { showTheme = false })
+        if (showFirstRunPermissions) AlertDialog(
+            onDismissRequest = { showFirstRunPermissions = false; prefs.edit().putBoolean("permissions_intro_seen", true).apply() },
+            title = { Text("MuteMate permissions") },
+            text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(tr(language, "permissionIntro"))
+                OutlinedButton(onClick = { context.startActivity(Intent(AndroidSettings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }, modifier = Modifier.fillMaxWidth()) { Text(tr(language, "permissions")) }
+                OutlinedButton(onClick = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) context.startActivity(Intent(AndroidSettings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}"))) }, modifier = Modifier.fillMaxWidth()) { Text(tr(language, "exactAlarm")) }
+                OutlinedButton(onClick = { if (Build.VERSION.SDK_INT >= 33) context.requestNotificationPermissionCompat() }, modifier = Modifier.fillMaxWidth()) { Text(tr(language, "notifications")) }
+            } },
+            confirmButton = { TextButton(onClick = { showFirstRunPermissions = false; prefs.edit().putBoolean("permissions_intro_seen", true).apply() }) { Text(tr(language, "done")) } }
+        )
+        if (showAbout) AlertDialog(
+            onDismissRequest = { showAbout = false },
+            title = { Text("MuteMate") },
+            text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(tr(language, "aboutApp"), fontWeight = FontWeight.Bold)
+                Text(tr(language, "appText"))
+                Text(tr(language, "aboutCreator"), fontWeight = FontWeight.Bold)
+                Text(tr(language, "creatorText"))
+                Text("Version 1.1.0", color = sub)
+            } },
+            confirmButton = { TextButton(onClick = { showAbout = false }) { Text("OK") } }
+        )
         if (permissionDialog) AlertDialog(onDismissRequest = { permissionDialog = false }, title = { Text(tr(language, "permissionNeeded")) }, text = { Text(tr(language, "permissionMessage")) }, confirmButton = { TextButton(onClick = { permissionDialog = false; context.startActivity(Intent(AndroidSettings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }) { Text(tr(language, "ok")) } }, dismissButton = { TextButton(onClick = { permissionDialog = false }) { Text(tr(language, "cancel")) } })
         deleteTarget?.let { target -> AlertDialog(onDismissRequest = { deleteTarget = null }, title = { Text(tr(language, "delete")) }, text = { Text(tr(language, "deleteConfirm")) }, confirmButton = { TextButton(onClick = { Scheduler.cancel(context, target.id, true); Scheduler.cancel(context, target.id, false); saveList(schedules.filterNot { it.id == target.id }); deleteTarget = null }) { Text(tr(language, "delete")) } }, dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text(tr(language, "cancel")) } }) }
       }
@@ -202,9 +228,9 @@ private fun SchedulePage(items: List<SilentSchedule>, surface: Color, ink: Color
             Text(tr(language, "subtitle"), color = sub, fontSize = 13.sp)
             Spacer(Modifier.height(16.dp))
             if (items.isEmpty()) Text(tr(language, "noSchedules"), color = sub)
-            LazyColumn(contentPadding = PaddingValues(bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(contentPadding = PaddingValues(bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 items(items, key = { it.id }) { item ->
-                    Card(colors = CardDefaults.cardColors(containerColor = surface), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                    Card(colors = CardDefaults.cardColors(containerColor = surface), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth(0.92f)) {
                         Column(Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
@@ -226,6 +252,7 @@ private fun SchedulePage(items: List<SilentSchedule>, surface: Color, ink: Color
                                 IconButton(onClick = { onDelete(item) }) { Icon(Icons.Default.Delete, "Delete", tint = Color(0xFFE05A5A)) }
                             }
                         }
+                    }
                     }
                 }
             }
@@ -257,10 +284,12 @@ private fun ScheduleEditor(existing: SilentSchedule?, language: String, onDismis
                 Spacer(Modifier.width(12.dp)); RadioButton(selected = mode == "VIBRATE", onClick = { mode = "VIBRATE" }); Text(tr(language, "vibrate"))
             }
             Text(tr(language, "days"), fontWeight = FontWeight.SemiBold)
-            dayLabels.forEachIndexed { index, day ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = (index + 1) in days, onCheckedChange = { checked -> days = if (checked) days + (index + 1) else days - (index + 1) })
-                    Text(when (language) { "বাংলা" -> listOf("সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার")[index]; "العربية" -> listOf("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")[index]; else -> day })
+            Column(Modifier.fillMaxWidth().heightIn(max = 190.dp).verticalScroll(rememberScrollState())) {
+                dayLabels.forEachIndexed { index, day ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = (index + 1) in days, onCheckedChange = { checked -> days = if (checked) days + (index + 1) else days - (index + 1) })
+                        Text(when (language) { "বাংলা" -> listOf("সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার")[index]; "العربية" -> listOf("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")[index]; else -> day })
+                    }
                 }
             }
         }
@@ -309,7 +338,7 @@ private fun AlarmPage(surface: Color, ink: Color, sub: Color, language: String) 
 
 @Composable
 private fun SettingsPage(surface: Color, ink: Color, sub: Color, language: String, theme: String,
-                         onLanguage: () -> Unit, onTheme: () -> Unit, onDnd: () -> Unit, onExact: () -> Unit, onNotifications: () -> Unit) {
+                         onLanguage: () -> Unit, onTheme: () -> Unit, onDnd: () -> Unit, onExact: () -> Unit, onNotifications: () -> Unit, onAbout: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(18.dp)) {
         Text(tr(language, "settings"), fontSize = 25.sp, fontWeight = FontWeight.Bold, color = ink)
         Spacer(Modifier.height(14.dp))
@@ -325,7 +354,7 @@ private fun SettingsPage(surface: Color, ink: Color, sub: Color, language: Strin
                 HorizontalDivider()
                 SettingsRow(Icons.Default.Alarm, tr(language, "notifications"), tr(language, "notificationDetail"), onNotifications, ink, sub)
                 HorizontalDivider()
-                SettingsRow(Icons.Default.Settings, tr(language, "about"), tr(language, "version"), {}, ink, sub)
+                SettingsRow(Icons.Default.Settings, tr(language, "about"), tr(language, "version"), onAbout, ink, sub)
             }
         }
         Spacer(Modifier.height(12.dp))
