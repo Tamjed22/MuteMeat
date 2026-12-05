@@ -1,30 +1,23 @@
-# MuteMate Android app
+# MuteMate
 
-MuteMate is an Android app for recurring sound-mode schedules and a daily alarm.
+MuteMate is an Android schedule-based sound mode manager.
 
 ## Features
-- English is the default app language; Bengali and Arabic are available in Settings.
-- Create, edit, enable/disable, and delete recurring schedules.
-- Choose Silent or Vibrate, start/end times, and weekdays.
-- Automatically returns the phone to Ring mode when no enabled schedule is active.
-- Daily alarm with a notification and Stop action.
-- Light, Dark, and System theme options.
-- Restores schedules and the daily alarm after device restart.
+- Schedule Silent or Vibrate mode by selected weekdays and start/end times.
+- Restore Normal (Ring) mode when no enabled schedule is active.
+- Daily alarm page.
+- English, বাংলা, and العربية UI languages.
+- System, Light, and Dark themes.
+- First-launch permission guide for Do Not Disturb access, exact alarms, and notifications.
+- About page credits creator Tamjid.
 
-## Build APK with GitHub Actions (phone-friendly)
-1. Create a GitHub repository and upload the contents of this folder (the `app`, `.github`, and Gradle files must be at repository root).
-2. Open the repository's **Actions** tab.
-3. Select **Build MuteMate APK** and tap **Run workflow** (or push to `main`).
-4. When the workflow finishes, open the run and download the `MuteMate-debug-apk` artifact.
-5. Extract the ZIP artifact and install `app-debug.apk` on your Android phone.
+## Build
+The GitHub Actions workflow builds a debug APK with JDK 17 and Gradle 8.9.
 
-## First launch permissions
-- Open Settings inside MuteMate and grant **Do Not Disturb access**. Android requires this special access for automatic Silent mode.
-- Grant **Exact alarm access** so schedules and the daily alarm can fire at the selected minute.
-- Allow notifications so the daily alarm can alert you.
+Open **Actions → Build MuteMate APK → Run workflow**. Download the APK from the completed workflow's Artifacts section.
 
-## Important Android behavior
-Android and some phone manufacturers may restrict exact alarms or background activity. The app requests exact alarms and restores alarms after reboot, but the user must grant the relevant Android special access. The app cannot bypass system permissions.
+## Android permissions
+Android requires the user to grant Do Not Disturb access and, on Android 12+, exact-alarm access from system settings. Android 13+ also asks for notification permission at runtime. The app presents shortcuts to these settings; Android does not allow apps to silently grant these permissions.
 
-## Package
-`com.mutemate.smartsilence`
+## Notes
+The app requests Android's ringer mode to switch between Silent, Vibrate, and Normal. Actual behavior can vary by device manufacturer and Android version, especially when system Do Not Disturb policies or OEM battery restrictions are enabled.
